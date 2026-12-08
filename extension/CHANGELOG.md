@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.4 — 2026-12-08
+
+- Show the site's origin prominently after active-tab detection.
+- Keep the page-specific path visible in the sanitized page reference.
+
 ## 1.2.3 — 2026-12-08
 
 - Use callback-based active-tab lookup for Chromium compatibility.
