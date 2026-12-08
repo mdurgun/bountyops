@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.3 — 2026-12-08
+
+- Use callback-based active-tab lookup for Chromium compatibility.
+- Time out a stalled tab lookup and show a clear status instead of waiting forever.
+
 ## 1.2.2 — 2026-12-08
 
 - Read and display the active page before loading local settings or checking an old license.

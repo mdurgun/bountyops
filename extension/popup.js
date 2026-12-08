@@ -136,8 +136,21 @@ async function copyText(text,key){
  try{await navigator.clipboard.writeText(text);el.status.textContent=t(key)}
  catch{el.status.textContent=t('copyFailed')}
 }
+function queryActiveTab(){
+ return new Promise(resolve=>{
+  let settled=false;
+  const finish=tab=>{if(settled)return;settled=true;clearTimeout(timer);resolve(tab||null)};
+  const timer=setTimeout(()=>finish(null),2500);
+  try{
+   chrome.tabs.query({active:true,currentWindow:true},tabs=>{
+    const error=chrome.runtime?.lastError;
+    finish(error?null:tabs?.[0]||null);
+   });
+  }catch{finish(null)}
+ });
+}
 async function readActiveTab(){
- const [tab]=await chrome.tabs.query({active:true,lastFocusedWindow:true});
+ const tab=await queryActiveTab();
  if(!tab?.url)throw new Error('noPage');
  activeTab=tab;safeUrl=redactUrl(tab.url);pageTitle=String(tab.title||new URL(safeUrl).hostname);el.reference.value=pageTitle+'\n'+safeUrl;el.pageDetected.textContent=t('detected')+' · '+new URL(safeUrl).hostname;currentCaptureId=typeof crypto.randomUUID==='function'?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);
  const time=new Date();el.capturedAt.dataset.iso=time.toISOString();el.capturedAt.textContent=t('capturedAt')+': '+time.toLocaleString(lang);
