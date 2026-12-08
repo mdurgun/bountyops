@@ -56,7 +56,7 @@ The current web application stores each researcher's workspace in that browser p
 
 The optional scanner runner executes on the researcher's own device and communicates over loopback. It supports a fixed tool allowlist and validates requested targets against the saved scope before a run. Researchers install and maintain their own scanner binaries and templates.
 
-The browser companion reads the active tab after the user opens its popup. It removes URL credentials, query values, and fragments. Selected text and visible screenshots are captured only after an explicit button press. Captured page details stay local unless the user copies or exports them. See the [privacy notice](PRIVACY.md) for the full data flow.
+The browser companion detects the active tab and shows its sanitized title and URL at the top of the popup. It removes URL credentials, query values, and fragments. Selected text and visible screenshots are captured only after an explicit button press. Captured page details stay local unless the user copies or exports them. See the [privacy notice](PRIVACY.md) for the full data flow.
 
 ## Browser companion
 
@@ -79,3 +79,4 @@ Bug reports and focused contributions are welcome through GitHub Issues and Pull
 ## License
 
 Copyright (C) 2026 Muhammet Durgun. BountyOps is licensed under [GNU AGPL v3.0 or any later version](LICENSE). The license covers the source code; it does not grant rights to use the BountyOps name or logo as a trademark.
+
