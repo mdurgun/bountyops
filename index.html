@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light">
+  <meta name="description" content="A scope-first workbench for authorized bug bounty research: track program rules, organize assets, review scanner output, and draft clearer reports in a local encrypted vault.">
+  <meta property="og:title" content="BountyOps — Scope-first security research workbench"><meta property="og:description" content="Keep authorized testing organized from program scope to reviewed finding and report draft.">
+  <meta name="theme-color" content="#0d1219"><title>BountyOps — Scope-first bug bounty workbench</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="vault" class="overlay"><form id="vaultForm" class="vault card" novalidate><div class="brand-mark">B</div><div id="vaultBrand" class="eyebrow">LOCAL SECURITY WORKSPACE</div><h1 id="vaultTitle">Create your BountyOps vault</h1><p id="vaultCopy">Engagements, targets and findings stay encrypted in this browser. Keep your passphrase safe; it cannot be recovered.</p><label for="pass"><span id="passLabel">Passphrase</span><input id="pass" type="password" autocomplete="new-password" required minlength="12" placeholder="At least 12 characters" aria-describedby="vaultHint vaultError"></label><label id="confirmLabel" for="confirm"><span id="confirmLabelText">Confirm passphrase</span><input id="confirm" type="password" autocomplete="new-password" required minlength="12" aria-describedby="vaultHint vaultError"></label><button id="passVisibility" class="button ghost pass-toggle" type="button" aria-pressed="false">Show passphrases</button><p id="vaultHint" class="vault-hint" aria-live="polite">Use a unique passphrase with at least 12 characters.</p><p id="vaultError" class="error" role="alert" aria-live="assertive"></p><button class="primary wide" type="submit" disabled>Create encrypted vault</button><button id="resetVault" class="button ghost wide hidden" type="button">Reset damaged local vault…</button></form></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">B</div><div><b>BountyOps</b><small>Research workbench</small></div></div>
+      <div class="side-label" data-i18n="workspace">WORKSPACE</div>
+      <nav id="nav">
+        <button data-page="dashboard" class="nav active"><span>◫</span><span data-i18n="overview">Overview</span></button>
+        <button data-page="scope" class="nav"><span>⌖</span><span data-i18n="scope">Program & scope</span></button>
+        <button data-page="assets" class="nav"><span>◎</span><span data-i18n="assets">Asset inventory</span><i id="assetCount">0</i></button>
+        <button data-page="workflows" class="nav"><span>⌘</span><span data-i18n="workflows">Tool workflows</span></button>
+        <button data-page="findings" class="nav"><span>⚑</span><span data-i18n="findings">Findings</span><i id="findingCount">0</i></button>
+        <button data-page="reports" class="nav"><span>▤</span><span data-i18n="reports">Report desk</span></button>
+      </nav>
+      <div class="side-bottom"><div class="safety"><div class="safety-icon">✓</div><div><b data-i18n="scopeFirst">Scope-first mode</b><small data-i18n="scopeFlag">Out-of-scope items are flagged before import.</small></div></div><button id="lock" class="nav lock"><span>⌑</span><span data-i18n="lockWorkspace">Lock workspace</span></button><div class="version">LOCAL PROTOTYPE · 0.6</div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="breadcrumb">BOUNTYOPS <span>/</span> <b id="crumb">OVERVIEW</b></div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><select id="programSelect" aria-label="Active engagement"></select><label class="preference"><span aria-hidden="true">◐</span><select id="themeSelect" aria-label="Theme" title="Theme"><option value="midnight">Midnight</option><option value="light">Light</option><option value="ocean">Ocean</option><option value="ember">Ember</option></select></label><label class="preference"><span aria-hidden="true">文</span><select id="languageSelect" aria-label="Language" title="Language"><option value="en">English</option><option value="tr">Türkçe</option><option value="es">Español</option><option value="zh">简体中文</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ja">日本語</option></select></label><button id="exportAll" class="button ghost" data-i18n="exportWorkspace">Export workspace</button></div></header>
+      <div class="notice"><b data-i18n="authorizedOnly">Authorized testing only.</b> <span data-i18n="noticeCopy">BountyOps organizes scope and tool output; it does not grant permission or automatically enforce a program’s rules. Review the live brief before every test.</span></div>
+      <div id="view"></div>
+      <footer class="app-footer">© 2026 Muhammet Durgun · Licensed under <a href="LICENSE" target="_blank" rel="noreferrer">GNU AGPL v3 or later</a> · <a href="https://github.com/mdurgun/bountyops" target="_blank" rel="noreferrer">Source code</a> · Provided without warranty.</footer>
+    </main>
+  </div>
+  <dialog id="modal"><form id="modalForm"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">WORKSPACE</div><h2 id="modalTitle"></h2></div><button type="button" class="close" id="modalClose" aria-label="Close">×</button></div><div id="modalBody"></div><div class="modal-actions"><button type="button" id="modalCancel" class="button ghost">Cancel</button><button id="modalSubmit" class="primary" type="submit">Save</button></div></form></dialog>
+  <input id="fileInput" type="file" hidden>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
