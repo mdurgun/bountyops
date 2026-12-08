@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.9 — 2026-12-09
+
+- Gate passive subdomain discovery behind an active Pro license.
+- Keep the discovery feature visible with a clear Pro prompt for free users.
+
 ## 1.2.8 — 2026-12-09
 
 - Add click-to-run passive subdomain discovery from public Certificate Transparency records.
