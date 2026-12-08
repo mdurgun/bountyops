@@ -1,49 +1,18 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>BountyOps Companion</title>
-  <link rel="stylesheet" href="popup.css">
-</head>
-<body>
-  <main>
-    <header>
-      <span class="mark">B</span>
-      <div class="brand"><strong>BountyOps</strong><small data-i18n="subtitle">Research Companion</small></div>
-      <label class="language"><span class="sr-only" data-i18n="language">Language</span><select id="language"><option value="en">EN</option><option value="tr">TR</option></select></label>
-    </header>
-    <p class="explain" data-i18n="explain">Capture a page reference for your research. Query values are removed before anything is copied.</p>
-    <label for="kind" data-i18n="captureType">Capture type</label>
-    <select id="kind"><option value="finding" data-i18n="finding">Finding lead</option><option value="asset" data-i18n="asset">Asset reference</option></select>
-    <label for="reference" data-i18n="pageReference">Page reference</label>
-    <textarea id="reference" rows="3" spellcheck="false" readonly></textarea>
-    <label for="note"><span data-i18n="note">Research note</span> <span class="optional" data-i18n="optional">(optional)</span></label>
-    <textarea id="note" rows="3" maxlength="1200" data-i18n-placeholder="notePlaceholder" placeholder="What are you checking here?"></textarea>
-    <div class="privacy"><b data-i18n="localTitle">Private by default</b><span data-i18n="localCopy">The active tab is read only when you open the extension. Page details stay in this popup unless you choose to copy or save them.</span></div>
-    <div class="actions">
-      <button id="copyNote" class="primary" type="button" disabled data-i18n="copyNote">Copy research note</button>
-      <button id="copyJson" class="secondary" type="button" disabled data-i18n="copyJson">Copy BountyOps import</button>
-      <button id="downloadJson" class="secondary" type="button" disabled data-i18n="downloadJson">Download import file</button>
-    </div>
-    <div class="pro-card">
-      <div class="pro-head"><div><b data-i18n="proTitle">BountyOps Pro</b><small data-i18n="proSubtitle">Local capture library and one reusable template</small></div><span class="price" data-i18n="price">$10 once</span></div>
-      <button id="buyPro" class="pro-button" type="button" data-i18n="buyPro">Get Pro</button>
-      <div class="license-row"><input id="licenseKey" type="password" autocomplete="off" data-i18n-placeholder="licensePlaceholder" placeholder="Gumroad license key"><button id="activate" type="button" data-i18n="activate">Activate</button></div>
-      <button id="saveCapture" class="secondary" type="button" disabled data-i18n="saveCapture">Save to private library</button>
-      <label class="template-label" for="template" data-i18n="template">Your reusable note template</label>
-      <textarea id="template" rows="2" maxlength="1200" data-i18n-placeholder="templatePlaceholder" placeholder="Hypothesis: {{title}}&#10;Evidence: "></textarea>
-      <div class="template-actions"><button id="saveTemplate" class="secondary" type="button" disabled data-i18n="saveTemplate">Save template</button><button id="insertTemplate" class="secondary" type="button" disabled data-i18n="insertTemplate">Insert template</button></div>
-      <details id="libraryPanel"><summary><span data-i18n="library">Saved captures</span> <span id="captureCount">0</span></summary><div id="library" class="library"></div></details>
-      <button id="clearLocal" class="secondary clear-local" type="button" data-i18n="clearLocal">Clear local Pro data</button>
-      <p id="billingStatus" class="billing-status" role="status" aria-live="polite"></p>
-    </div>
-    <p class="disclosure" data-i18n="disclosure">Pro activation sends only the license key and product ID to Gumroad for verification. Captured page details are not sent.</p>
-    <p id="status" role="status" aria-live="polite"></p>
-    <footer><a href="https://mdurgun.github.io/bountyops/" target="_blank" rel="noreferrer" data-i18n="openBountyOps">Open BountyOps</a><span>·</span><a href="https://github.com/mdurgun/bountyops/blob/main/PRIVACY.md" target="_blank" rel="noreferrer" data-i18n="privacy">Privacy</a></footer>
-  </main>
-  <script src="billing.js"></script>
-  <script src="popup.js"></script>
-</body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>BountyOps Research Companion</title><link rel="stylesheet" href="popup.css"></head>
+<body><main>
+<header><span class="mark">B</span><div class="brand"><strong>BountyOps</strong><small data-i18n="subtitle">Research Companion</small></div><label class="language"><span class="sr-only" data-i18n="language">Language</span><select id="language"><option value="en">EN</option><option value="tr">TR</option></select></label></header>
+<p class="explain" data-i18n="explain">Check saved scope and capture page evidence. Nothing is sent automatically.</p>
+<section class="scope-card" aria-labelledby="scopeTitle"><div class="scope-head"><div><label id="scopeTitle" for="scopeProfile" data-i18n="scopeProfile">Scope profile</label><select id="scopeProfile"></select></div><button id="newProfile" class="secondary small-button" type="button" data-i18n="newProfile">New</button></div><div id="scopeBadge" class="scope-badge unknown" role="status" aria-live="polite">No scope profile</div><details id="scopeEditor"><summary data-i18n="manageScope">Manage scope rules</summary><label for="profileName" data-i18n="profileName">Profile name</label><input id="profileName" maxlength="80" placeholder="Example program"><label for="includeRules" data-i18n="includeRules">Allowed hosts — one per line</label><textarea id="includeRules" rows="3" placeholder="example.com&#10;*.example.com"></textarea><label for="excludeRules" data-i18n="excludeRules">Excluded hosts — one per line</label><textarea id="excludeRules" rows="2" placeholder="admin.example.com"></textarea><p class="help" data-i18n="scopeHelp">Use a hostname or *.example.com. Exclusions take priority. Host checks only; paths and IP ranges are not modeled.</p><div class="scope-actions"><button id="saveProfile" class="secondary" type="button" data-i18n="saveProfile">Save profile</button><button id="deleteProfile" class="secondary" type="button" data-i18n="deleteProfile">Delete</button></div></details></section>
+<label for="kind" data-i18n="captureType">Capture type</label><select id="kind"><option value="finding" data-i18n="finding">Finding lead</option><option value="asset" data-i18n="asset">Asset reference</option></select>
+<label for="reference" data-i18n="pageReference">Page reference</label><textarea id="reference" rows="2" spellcheck="false" readonly></textarea>
+<label for="note"><span data-i18n="note">Research note</span> <span class="optional" data-i18n="optional">(optional)</span></label><textarea id="note" rows="3" maxlength="3000" data-i18n-placeholder="notePlaceholder" placeholder="What are you checking here?"></textarea>
+<div class="selection-row"><button id="captureSelection" class="secondary" type="button" disabled data-i18n="captureSelection">Add selected page text</button><span data-i18n="selectionHint">Only captured when you press the button</span></div><label for="selectedText" data-i18n="selectedText" class="selected-label" hidden>Selected page text</label><textarea id="selectedText" class="selected-text" rows="2" readonly hidden></textarea>
+<div class="privacy"><b data-i18n="localTitle">Private by default</b><span data-i18n="localCopy">Current page data stays in this popup unless you choose to copy or save it.</span></div>
+<div class="evidence-card"><div class="evidence-head"><b data-i18n="evidence">Evidence capture</b><span id="capturedAt"></span></div><div class="evidence-actions"><button id="captureScreenshot" class="secondary" type="button" disabled data-i18n="captureScreenshot">Capture visible screenshot</button><button id="downloadScreenshot" class="secondary" type="button" disabled data-i18n="downloadScreenshot">Download PNG</button></div><img id="screenshotPreview" alt="" hidden><p class="help" data-i18n="screenshotHelp">Screenshot is taken only after your click. Check it for secrets and personal data before sharing.</p></div>
+<div class="actions"><button id="copyNote" class="primary" type="button" disabled data-i18n="copyNote">Copy report-ready note</button><button id="copyJson" class="secondary" type="button" disabled data-i18n="copyJson">Copy BountyOps import</button><button id="downloadJson" class="secondary" type="button" disabled data-i18n="downloadJson">Download evidence JSON</button></div>
+<div class="pro-card"><div class="pro-head"><div><b data-i18n="proTitle">BountyOps Pro</b><small data-i18n="proSubtitle">More scope profiles, private library and saved templates</small></div><span class="price" data-i18n="price">$10 once</span></div><button id="buyPro" class="pro-button" type="button" data-i18n="buyPro">Get Pro</button><div class="license-row"><input id="licenseKey" type="password" autocomplete="off" data-i18n-placeholder="licensePlaceholder" placeholder="Gumroad license key"><button id="activate" type="button" data-i18n="activate">Activate</button></div><button id="saveCapture" class="secondary full" type="button" disabled data-i18n="saveCapture">Save capture to private library</button><label for="templateSelect" data-i18n="templates">Saved note templates</label><div class="template-select-row"><select id="templateSelect"></select><button id="newTemplate" class="secondary small-button" type="button" disabled data-i18n="newTemplate">New</button></div><label for="templateName" data-i18n="templateName">Template name</label><input id="templateName" maxlength="80" placeholder="e.g. API finding"><textarea id="template" rows="3" maxlength="3000" data-i18n-placeholder="templatePlaceholder" placeholder="Summary: {{title}}&#10;URL: {{url}}&#10;Evidence: {{selection}}"></textarea><div class="template-actions"><button id="saveTemplate" class="secondary" type="button" disabled data-i18n="saveTemplate">Save template</button><button id="insertTemplate" class="secondary" type="button" disabled data-i18n="insertTemplate">Insert in note</button></div><details id="libraryPanel"><summary><span data-i18n="library">Saved captures</span> <span id="captureCount">0</span></summary><div id="library" class="library"></div></details><button id="clearLocal" class="secondary clear-local" type="button" data-i18n="clearLocal">Clear Pro data</button><p id="billingStatus" class="billing-status" role="status" aria-live="polite"></p></div>
+<p class="disclosure" data-i18n="disclosure">Scope is a host-level reminder, not authorization. Page evidence stays local unless you export it.</p><p id="status" role="status" aria-live="polite"></p>
+<footer><a href="https://mdurgun.github.io/bountyops/" target="_blank" rel="noreferrer" data-i18n="openBountyOps">Open BountyOps</a><span>·</span><a href="https://github.com/mdurgun/bountyops-browser-companion/blob/main/PRIVACY.md" target="_blank" rel="noreferrer" data-i18n="privacy">Privacy</a></footer>
+</main><script src="billing.js"></script><script src="popup.js"></script></body></html>

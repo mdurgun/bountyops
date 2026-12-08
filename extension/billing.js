@@ -6,3 +6,4 @@ globalThis.BOUNTYOPS_BILLING = Object.freeze({
   productId: '',
   checkoutUrl: ''
 });
+

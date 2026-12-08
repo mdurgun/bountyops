@@ -40,7 +40,7 @@ BountyOps is designed to keep the operational parts of a security engagement org
 - Report drafting and workspace export.
 - Four themes and a ten-language interface; English is the complete baseline, with Turkish and additional partial translations.
 - Optional local runner for supported ProjectDiscovery tools, with explicit user confirmation and scope checks.
-- Browser companion for capturing a redacted page reference and turning it into an asset or finding note.
+- Browser companion with local hostname scope reminders, click-to-capture selected text or a visible screenshot, and Markdown or BountyOps JSON export.
 
 ## Try BountyOps
 
@@ -56,11 +56,13 @@ The current web application stores each researcher's workspace in that browser p
 
 The optional scanner runner executes on the researcher's own device and communicates over loopback. It supports a fixed tool allowlist and validates requested targets against the saved scope before a run. Researchers install and maintain their own scanner binaries and templates.
 
-The browser companion reads the active tab only when opened by the user. It removes URL credentials, query values, and fragments before preparing a note. Captured page details remain local unless the user copies or exports them. See the [privacy notice](PRIVACY.md) for the full data flow.
+The browser companion reads the active tab after the user opens its popup. It removes URL credentials, query values, and fragments. Selected text and visible screenshots are captured only after an explicit button press. Captured page details stay local unless the user copies or exports them. See the [privacy notice](PRIVACY.md) for the full data flow.
 
 ## Browser companion
 
-The source is in the [extension directory](extension/). To load it for development, download and extract this repository, open the browser's extensions page, enable developer mode, choose **Load unpacked**, and select the extracted extension folder. The companion is not yet listed in the Chrome Web Store.
+The source is in the [extension directory](extension/) and the [standalone extension repository](https://github.com/mdurgun/bountyops-browser-companion). To install it for development, download and extract either repository, open the browser's extensions page, enable developer mode, choose **Load unpacked**, and select the folder containing `manifest.json`. Pin the extension, open a normal web page, and click it. Review the host-level scope reminder; optionally capture selected text or a visible screenshot, then copy the Markdown note or download JSON for import into BountyOps. The companion is not yet listed in the Chrome Web Store.
+
+Free includes one local scope profile, sanitized references, click-to-capture evidence, and exports. Pro is planned to add more profiles, a local capture library, and reusable templates. Checkout and activation are not configured yet, so Pro is not available for purchase.
 
 ## Responsible use and limitations
 
