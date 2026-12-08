@@ -1,69 +1,79 @@
 # BountyOps
 
-**BountyOps is a scope-first workspace for authorized bug bounty and web security research.** Keep program rules, target inventory, scanner output, finding validation, and report preparation in one workflow.
+**A scope-first workspace for authorized bug bounty and web security research.**
 
-[Open BountyOps](https://mdurgun.github.io/bountyops/) · [Browser companion](extension/) · [Pro billing setup](extension/BILLING-SETUP.md) · [Store listing draft](extension/STORE-LISTING.md) · [Privacy notice](PRIVACY.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md)
+BountyOps brings program rules, target inventory, scanner output review, finding validation, and report preparation into one traceable workflow.
 
-## What you can do
+<p align="center">
+  <a href="https://mdurgun.github.io/bountyops/">Open the live workspace</a> ·
+  <a href="https://github.com/mdurgun/bountyops">Explore the source</a> ·
+  <a href="PRIVACY.md">Privacy</a> ·
+  <a href="SECURITY.md">Security</a>
+</p>
 
-- Record program scope, exclusions, policy notes, and rate limits before working.
-- Import and review host inventories and common outputs from Subfinder, httpx, Nuclei, Burp Suite, and OWASP ZAP.
-- Search and filter findings, check target scope, record manual validation, and track report status.
-- Prepare a structured Markdown report with reproduction, impact, evidence, and remediation sections.
-- Build bounded tool commands and download target lists for tools installed on your own computer.
-- Use the optional local workspace to run installed ProjectDiscovery tools after explicit confirmation.
-- Capture a redacted page reference from Chrome, Brave, or Edge with the browser companion.
-- Choose from four themes and ten interface languages. Turkish covers the main workbench; English is the complete baseline and other translations are partial.
+<p align="center">
+  <img src="https://img.shields.io/badge/status-active%20development-00d9ff?style=flat-square" alt="Active development" />
+  <img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-00d9ff?style=flat-square" alt="AGPL 3.0 or later" />
+  <a href="https://github.com/mdurgun/bountyops/actions/workflows/pages.yml">
+    <img src="https://github.com/mdurgun/bountyops/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages deployment status" />
+  </a>
+</p>
 
-BountyOps organizes authorized work. It does not grant permission, confirm a vulnerability, submit reports, or promise bounty income. Test only assets you own or are currently authorized to assess.
+## Overview
 
-## Use the public website
+BountyOps is designed to keep the operational parts of a security engagement organized, from reading a program brief to preparing a clear report. It is a research workbench, not an automated vulnerability verdict: scanner output stays a lead until a researcher validates it.
 
-Open [mdurgun.github.io/bountyops](https://mdurgun.github.io/bountyops/). The website is hosted by GitHub Pages and remains available without Muhammet's computer running.
+## Research workflow
 
-Each researcher's workspace is encrypted in that researcher's browser with a passphrase-derived AES-GCM key. The current release has no account system, central database, cloud sync, telemetry, or access to another user's workspace. Data stays in the browser profile that created it. Export a backup before clearing browser data or switching devices; workspace exports are plaintext JSON and should be protected.
+1. **Define the engagement.** Record the program policy, in-scope assets, exclusions, and operating limits.
+2. **Build the inventory.** Add targets manually or review imported discovery output.
+3. **Triage and validate.** Organize findings, check scope, add reproduction steps and evidence, and record manual review.
+4. **Prepare the report.** Draft a structured Markdown report with impact, reproduction, evidence, and remediation details.
 
-The public website builds commands and scope-bound target files, and imports scanner output for review. Active scanner processes are not run on a shared BountyOps server. Use the locally served workspace when you want its one-click local runner; it runs on your own computer and requires your own installed scanner tools.
+## Features
 
-## Install the browser companion
+- Engagement and scope management, including explicit exclusions and rate-limit notes.
+- Asset inventory with import and review tools.
+- Finding triage, severity and status tracking, validation notes, and evidence checklists.
+- Imports for common output formats from Subfinder, httpx, Nuclei, Burp Suite, and OWASP ZAP.
+- Bounded command and target-list preparation for locally installed research tools.
+- Report drafting and workspace export.
+- Four themes and a ten-language interface; English is the complete baseline, with Turkish and additional partial translations.
+- Optional local runner for supported ProjectDiscovery tools, with explicit user confirmation and scope checks.
+- Browser companion for capturing a redacted page reference and turning it into an asset or finding note.
 
-1. Download the repository with **Code → Download ZIP** and extract it.
-2. Open `chrome://extensions` in Chrome, `brave://extensions` in Brave, or `edge://extensions` in Edge.
-3. Enable **Developer mode**, choose **Load unpacked**, and select the extracted `extension` folder.
-4. Pin BountyOps. Open a page, choose **Finding lead** or **Asset reference**, review the sanitized URL, add a note, then copy a research note or BountyOps-compatible JSON for import.
+## Try BountyOps
 
-The companion reads the active tab only after you open it. It removes URL credentials, query values, and fragments. Captured page details stay in the popup unless you copy them or explicitly save them to the local Pro library. It has no background page capture, browsing history collection, or analytics.
+The public workbench is hosted on GitHub Pages:
 
-### Pro plan and payments
+**[mdurgun.github.io/bountyops](https://mdurgun.github.io/bountyops/)**
 
-The extension includes a planned one-time **$10 Pro** tier for a private local capture library and one reusable note template. Checkout and license activation are not live until the owner creates the product in Gumroad and configures its public checkout URL and product ID in `extension/billing.js`. No payment can currently be made through this repository. Gumroad receives only the license key and product ID during explicit or periodic license verification; it does not receive captured page data. The free capture, clipboard, and JSON export features remain available.
+The static application runs in the researcher's browser. No BountyOps account or hosted workspace is required.
 
-The extension source is AGPL-licensed. Client-side Pro checks are not tamper-proof; purchasers pay for the maintained build and convenience, not a technical guarantee that public source code cannot be modified. The extension is distributed from GitHub as an unpacked build and has not yet been submitted to the Chrome Web Store.
+## Architecture and privacy
 
-## Run the local scanner workspace
+The current web application stores each researcher's workspace in that browser profile, encrypted with a passphrase-derived AES-GCM key. There is no central BountyOps database, account system, cloud sync, or analytics in this release. A user can export a backup, but workspace exports are plaintext JSON and should be stored securely.
 
-For local one-click scanning, install Python 3.10 or newer, download and extract the repository, and double-click `BountyOpsLauncher.pyw`. Choose **Start BountyOps and open** and keep the launcher open while using the local workspace. Install Subfinder, httpx, Katana, or Nuclei yourself; BountyOps does not download scanner binaries or templates.
+The optional scanner runner executes on the researcher's own device and communicates over loopback. It supports a fixed tool allowlist and validates requested targets against the saved scope before a run. Researchers install and maintain their own scanner binaries and templates.
 
-The local runner listens on loopback only. It accepts a fixed allowlist of tools, checks requested targets against saved scope, requires confirmation, limits request rates, and stores job output under `data/jobs/`. Scanner output and exported workspace backups can contain sensitive information; protect them and remove data you no longer need.
+The browser companion reads the active tab only when opened by the user. It removes URL credentials, query values, and fragments before preparing a note. Captured page details remain local unless the user copies or exports them. See the [privacy notice](PRIVACY.md) for the full data flow.
 
-## Data and safety
+## Browser companion
 
-- Scope rules are guardrails, not proof of authorization. Review the current program brief before every run.
-- Wildcard host rules do not cover their apex. Paths, IP ranges, and every program-specific rule are not modeled.
-- Imported findings remain unverified until a person reproduces and reviews them.
-- Exports are plaintext. Keep evidence redacted and never include secrets, cookies, or unrelated personal data.
-- BountyOps has not had an independent security audit. Do not expose the local runner to the public internet.
+The source is in the [extension directory](extension/). To load it for development, download and extract this repository, open the browser's extensions page, enable developer mode, choose **Load unpacked**, and select the extracted extension folder. The companion is not yet listed in the Chrome Web Store.
 
-## Product and availability
+## Responsible use and limitations
 
-The public interface is a static site; its availability does not depend on a server or database on the maintainer's computer. The local runner is optional and runs only on the researcher's own device. Cross-device sync, shared team workspaces, hosted scanner execution, subscriptions, and live checkout are not part of this release. Pro features remain disabled until payment setup is complete.
+BountyOps is for authorized security research. It does not grant testing permission or replace the current rules of a bug bounty program. Confirm authorization and scope before every engagement. Scanner output must be reviewed and reproduced before reporting. Scope checks are guardrails and do not model every possible program-specific rule.
 
-## License
-
-Copyright (C) 2026 Muhammet Durgun. BountyOps is licensed under GNU AGPL v3.0 or any later version; see [LICENSE](LICENSE). The license does not grant rights to use the BountyOps name or logo as a trademark. Open source allows copying and commercial redistribution under the license terms; the license cannot prevent all forks or resale.
+BountyOps has not had an independent security audit. Do not expose the local runner to the public internet. Protect exported reports, evidence, and scanner output; they may contain sensitive information.
 
 ## Development
 
-The Pages deployment runs on every push to `main` via [GitHub Actions](.github/workflows/pages.yml). To preview the interface locally, run `py server.py` from this directory and open `http://127.0.0.1:8765`.
+To preview the web application locally, install Python 3.10 or newer, run py server.py, and open http://127.0.0.1:8765. The public website is deployed from the main branch with [GitHub Actions](.github/workflows/pages.yml).
 
+Bug reports and focused contributions are welcome through GitHub Issues and Pull Requests. Please include clear reproduction steps and never attach real credentials, cookies, or unrelated personal data.
 
+## License
+
+Copyright (C) 2026 Muhammet Durgun. BountyOps is licensed under [GNU AGPL v3.0 or any later version](LICENSE). The license covers the source code; it does not grant rights to use the BountyOps name or logo as a trademark.
