@@ -1,6 +1,10 @@
 # Local scanner output and sensitive captures
 /data/jobs/
 /data/**
+/data/
+.env
+.env.*
+!.env.example
 
 # Python
 __pycache__/
