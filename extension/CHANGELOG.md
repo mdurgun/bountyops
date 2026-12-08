@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.7 — 2026-12-09
+
+- Prevent missing optional Pro controls from crashing popup startup and active-tab URL detection.
+
 ## 1.2.6 — 2026-12-08
 
 - Improve active-tab URL detection in Chromium browsers with promise and callback API support.

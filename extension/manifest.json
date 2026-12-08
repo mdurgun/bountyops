@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BountyOps — Research Companion",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "description": "Detect the active site reliably, check scope and capture research evidence.",
   "permissions": [
     "activeTab",

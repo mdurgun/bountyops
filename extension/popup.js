@@ -282,8 +282,8 @@ el.downloadJson.addEventListener('click',downloadJson);el.captureSelection.addEv
 el.captureScreenshot.addEventListener('click',captureScreenshot);el.downloadScreenshot.addEventListener('click',downloadScreenshot);
 el.saveCapture.addEventListener('click',saveCapture);el.newTemplate.addEventListener('click',newTemplate);
 el.templateSelect.addEventListener('change',()=>{const item=templates.find(x=>x.id===el.templateSelect.value);el.templateName.value=item?.name||'';el.template.value=item?.body||''});
-el.saveTemplate.addEventListener('click',saveTemplate);el.insertTemplate.addEventListener('click',insertTemplate);el.clearLocal.addEventListener('click',clearLocalData);
-el.buy.addEventListener('click',()=>{const url=globalThis.BOUNTYOPS_BILLING?.checkoutUrl;if(!url){el.billing.textContent=t('configMissing');return}chrome.tabs.create({url})});
-el.activate.addEventListener('click',async()=>{const key=el.key.value.trim();if(!key){el.billing.textContent=t('licenseMissing');return}await verifyKey(key,true)});
+el.saveTemplate?.addEventListener('click',saveTemplate);el.insertTemplate?.addEventListener('click',insertTemplate);el.clearLocal?.addEventListener('click',clearLocalData);
+el.buy?.addEventListener('click',()=>{const url=globalThis.BOUNTYOPS_BILLING?.checkoutUrl;if(!url){if(el.billing)el.billing.textContent=t('configMissing');return}chrome.tabs.create({url})});
+el.activate?.addEventListener('click',async()=>{const key=el.key?.value.trim();if(!key){if(el.billing)el.billing.textContent=t('licenseMissing');return}await verifyKey(key,true)});
 
 (async()=>{try{await readActiveTab()}catch(error){const message=error.message==='webOnly'?'webOnly':'noPage';pageDetectFailed=true;el.reference.value=t(message);el.pageDetected.textContent=t('detectFailed');el.status.textContent=t(message)}try{await loadStoredState();applyLanguage();await renderLibrary()}catch{el.status.textContent=t('storageError')}})();
