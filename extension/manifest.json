@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BountyOps — Research Companion",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "description": "Detect the active site reliably, check scope and capture research evidence.",
   "permissions": [
     "activeTab",
@@ -10,7 +10,8 @@
     "scripting"
   ],
   "host_permissions": [
-    "https://api.gumroad.com/*"
+    "https://api.gumroad.com/*",
+    "https://crt.sh/*"
   ],
   "icons": {
     "16": "icons/icon16.png",

@@ -272,6 +272,29 @@ async function clearLocalData(){
  el.billing.textContent=t('configMissing');el.status.textContent=t('cleared');await renderLibrary();
 }
 
+function installSubdomainDiscovery(){
+ const details=el.scopeEditor,anchor=details?.querySelector('.help');if(!details||!anchor)return;
+ const card=document.createElement('section');card.className='evidence-card';card.style.marginTop='10px';
+ const title=document.createElement('b');title.textContent=lang==='tr'?'Pasif alt alan adı keşfi':'Passive subdomain discovery';
+ const input=document.createElement('input');input.type='text';input.placeholder='example.com';input.autocomplete='off';input.setAttribute('aria-label',title.textContent);input.style.marginTop='7px';
+ const run=document.createElement('button');run.type='button';run.className='secondary full';run.textContent=lang==='tr'?'crt.sh ile keşfet':'Discover from crt.sh';run.style.marginTop='7px';
+ const note=document.createElement('p');note.className='help';note.textContent=lang==='tr'?'Yalnızca herkese açık sertifika kayıtları sorgulanır. Alan adı crt.sh servisine gönderilir. Sonuçlar eski olabilir ve kapsam izni anlamına gelmez.':'Queries public certificate records only. The domain is sent to crt.sh. Results can be stale and do not mean in-scope.';
+ const output=document.createElement('textarea');output.rows=4;output.readOnly=true;output.hidden=true;output.style.marginTop='7px';
+ const add=document.createElement('button');add.type='button';add.className='secondary full';add.textContent=lang==='tr'?'Sonuçları izinli alanlara ekle':'Add results to allowed hosts';add.hidden=true;add.style.marginTop='7px';
+ const status=document.createElement('p');status.className='help';status.setAttribute('role','status');
+ card.append(title,input,run,note,output,add,status);anchor.insertAdjacentElement('afterend',card);
+ let hosts=[];
+ run.addEventListener('click',async()=>{
+  const root=normalizeHost(input.value);if(!root||!root.includes('.')){status.textContent=lang==='tr'?'example.com gibi kök bir alan adı gir.':'Enter a root domain such as example.com.';return}
+  run.disabled=true;output.hidden=true;add.hidden=true;status.textContent=lang==='tr'?'crt.sh sorgulanıyor…':'Querying crt.sh…';
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+  try{const response=await fetch('https://crt.sh/?q='+encodeURIComponent('%.'+root)+'&output=json',{signal:controller.signal,cache:'no-store'});if(!response.ok)throw Error('http');const rows=await response.json();if(!Array.isArray(rows))throw Error('format');hosts=[...new Set(rows.flatMap(row=>String(row.name_value||row.common_name||'').split(/[\\n,]/)).map(x=>x.trim().toLowerCase().replace(/^\\*\\./,'')).filter(x=>x!==root&&x.endsWith('.'+root)&&normalizeHost(x)===x))].sort().slice(0,1000);output.value=hosts.join('\\n');output.hidden=!hosts.length;add.hidden=!hosts.length;status.textContent=hosts.length?(lang==='tr'?hosts.length+' alt alan adı bulundu. Eklemden önce gözden geçir.':'Found '+hosts.length+' subdomains. Review before adding.'):(lang==='tr'?'Kayıt bulunamadı.':'No certificate names found.');}
+  catch{status.textContent=lang==='tr'?'crt.sh yanıt vermedi veya sonuç okunamadı; sonra tekrar dene.':'crt.sh did not respond or returned unreadable data; retry later.'}
+  finally{clearTimeout(timer);run.disabled=false}
+ });
+ add.addEventListener('click',()=>{const current=el.includeRules.value.split(/[\\n,]+/).map(x=>x.trim()).filter(Boolean),seen=new Set(current.map(x=>x.toLowerCase())),before=seen.size;hosts.forEach(x=>seen.add(x));el.includeRules.value=[...seen].join('\\n');status.textContent=lang==='tr'?'Listeye '+(seen.size-before)+' alan adı eklendi. Kalıcı olması için profili kaydet.':'Added '+(seen.size-before)+' hosts. Save the scope profile to keep them.'});
+}
+installSubdomainDiscovery();
 el.language.addEventListener('change',async()=>{lang=el.language.value;await chrome.storage.local.set({bountyopsLanguage:lang});applyLanguage()});
 el.scopeProfile.addEventListener('change',async()=>{activeProfileId=el.scopeProfile.value;await chrome.storage.local.set({bountyopsActiveScopeProfile:activeProfileId});loadProfileEditor();updateScopeBadge()});
 el.newProfile.addEventListener('click',startNewProfile);el.saveProfile.addEventListener('click',saveProfile);el.deleteProfile.addEventListener('click',deleteProfile);

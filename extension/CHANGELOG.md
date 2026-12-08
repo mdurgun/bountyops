@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.8 — 2026-12-09
+
+- Add click-to-run passive subdomain discovery from public Certificate Transparency records.
+- Show discovered names for review; importing them into scope remains a deliberate user action.
+
 ## 1.2.7 — 2026-12-09
 
 - Prevent missing optional Pro controls from crashing popup startup and active-tab URL detection.
