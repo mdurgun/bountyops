@@ -68,3 +68,5 @@ body[dir="rtl"] .nav{text-align:right}
 .app-footer{padding:22px 0 30px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);margin-top:24px}
 .app-footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .app-footer a:hover{color:var(--text)}
+
+.brand-mark{object-fit:cover;}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BountyOps scope mark">
+  <rect width="64" height="64" rx="15" fill="#0D141B"/>
+  <g fill="none" stroke="#42645C" stroke-width="2.5" stroke-linecap="round">
+    <path d="M12 21V12h9M43 12h9v9M52 43v9h-9M21 52h-9v-9"/>
+  </g>
+  <path d="M25 18v28M25 18h12c6 0 9 3 9 6.5S43 31 37 31H25m0 0h14c6.5 0 9.5 3 9.5 7.5S45.5 46 39 46H25" fill="none" stroke="#B7F2D3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="17" r="3.3" fill="#F2B36A"/>
+</svg>

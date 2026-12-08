@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.5 — 2026-12-08
+
+- Added the BountyOps scope-frame mark to the extension popup and toolbar icons.
+
 ## 1.2.4 — 2026-12-08
 
 - Show the site's origin prominently after active-tab detection.

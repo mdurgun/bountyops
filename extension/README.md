@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/bountyops-wordmark.svg" alt="BountyOps — Scope-first Security Research" width="520"></p>
+
 # BountyOps Browser Companion
 
 A Manifest V3 browser extension for authorized security research. It detects the active page with a callback-based lookup and shows the site origin at the top and the sanitized page URL below before loading local settings, then helps prepare a portable evidence note for [BountyOps](https://mdurgun.github.io/bountyops/).

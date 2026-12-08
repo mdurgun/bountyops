@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/brand/bountyops-wordmark.svg" alt="BountyOps — Scope-first Security Research" width="540"></p>
+
 # BountyOps
 
 **A scope-first workspace for authorized bug bounty and web security research.**
@@ -79,4 +81,3 @@ Bug reports and focused contributions are welcome through GitHub Issues and Pull
 ## License
 
 Copyright (C) 2026 Muhammet Durgun. BountyOps is licensed under [GNU AGPL v3.0 or any later version](LICENSE). The license covers the source code; it does not grant rights to use the BountyOps name or logo as a trademark.
-
