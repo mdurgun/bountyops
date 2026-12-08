@@ -1,0 +1,12 @@
+# Local scanner output and sensitive captures
+/data/jobs/
+/data/**
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
