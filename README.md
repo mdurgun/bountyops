@@ -2,7 +2,7 @@
 
 **BountyOps is a scope-first workspace for authorized bug bounty and web security research.** Keep program rules, target inventory, scanner output, finding validation, and report preparation in one workflow.
 
-[Open BountyOps](https://mdurgun.github.io/bountyops/) · [Browser companion](extension/) · [Privacy notice](PRIVACY.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md)
+[Open BountyOps](https://mdurgun.github.io/bountyops/) · [Browser companion](extension/) · [Pro billing setup](extension/BILLING-SETUP.md) · [Store listing draft](extension/STORE-LISTING.md) · [Privacy notice](PRIVACY.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## What you can do
 
@@ -30,9 +30,15 @@ The public website builds commands and scope-bound target files, and imports sca
 1. Download the repository with **Code → Download ZIP** and extract it.
 2. Open `chrome://extensions` in Chrome, `brave://extensions` in Brave, or `edge://extensions` in Edge.
 3. Enable **Developer mode**, choose **Load unpacked**, and select the extracted `extension` folder.
-4. Pin BountyOps. Open a page, click the extension, review the redacted reference, add an optional note, and copy it into your workspace.
+4. Pin BountyOps. Open a page, choose **Finding lead** or **Asset reference**, review the sanitized URL, add a note, then copy a research note or BountyOps-compatible JSON for import.
 
-The companion reads the active tab only after a click. It removes URL credentials and query values, does not collect browsing history, and has no background page capture or analytics. It is distributed as an unpacked extension from GitHub; it is not yet listed in the Chrome Web Store.
+The companion reads the active tab only after you open it. It removes URL credentials, query values, and fragments. Captured page details stay in the popup unless you copy them or explicitly save them to the local Pro library. It has no background page capture, browsing history collection, or analytics.
+
+### Pro plan and payments
+
+The extension includes a planned one-time **$10 Pro** tier for a private local capture library and one reusable note template. Checkout and license activation are not live until the owner creates the product in Gumroad and configures its public checkout URL and product ID in `extension/billing.js`. No payment can currently be made through this repository. Gumroad receives only the license key and product ID during explicit or periodic license verification; it does not receive captured page data. The free capture, clipboard, and JSON export features remain available.
+
+The extension source is AGPL-licensed. Client-side Pro checks are not tamper-proof; purchasers pay for the maintained build and convenience, not a technical guarantee that public source code cannot be modified. The extension is distributed from GitHub as an unpacked build and has not yet been submitted to the Chrome Web Store.
 
 ## Run the local scanner workspace
 
@@ -50,7 +56,7 @@ The local runner listens on loopback only. It accepts a fixed allowlist of tools
 
 ## Product and availability
 
-The public interface is a static site; its availability does not depend on a server or database on the maintainer's computer. The local runner is optional and runs only on the researcher's own device. Cross-device sync, shared team workspaces, hosted scanner execution, subscriptions, and paid entitlements are not part of this release.
+The public interface is a static site; its availability does not depend on a server or database on the maintainer's computer. The local runner is optional and runs only on the researcher's own device. Cross-device sync, shared team workspaces, hosted scanner execution, subscriptions, and live checkout are not part of this release. Pro features remain disabled until payment setup is complete.
 
 ## License
 

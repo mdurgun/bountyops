@@ -130,4 +130,3 @@ $('#modal').addEventListener('close',()=>{modalAction=null});
 document.addEventListener('DOMContentLoaded',()=>{});
 vaultInit();
 })();
-
