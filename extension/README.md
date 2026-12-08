@@ -1,6 +1,6 @@
 # BountyOps Browser Companion
 
-A Manifest V3 browser extension for authorized security research. It detects the active page and shows its sanitized title and URL at the top of the popup, then helps prepare a portable evidence note for [BountyOps](https://mdurgun.github.io/bountyops/).
+A Manifest V3 browser extension for authorized security research. It detects the active page and shows its sanitized title and URL at the top of the popup before loading local settings, then helps prepare a portable evidence note for [BountyOps](https://mdurgun.github.io/bountyops/).
 
 ## What it does
 
@@ -36,4 +36,3 @@ See [PRIVACY.md](PRIVACY.md). Captures are not sent to BountyOps or a remote ser
 ## License
 
 GNU Affero General Public License v3.0 or later. See [LICENSE](LICENSE).
-

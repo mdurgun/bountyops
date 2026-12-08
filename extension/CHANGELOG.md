@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2 — 2026-12-08
+
+- Read and display the active page before loading local settings or checking an old license.
+- Show the detected hostname or a clear page-read error instead of a misleading static status.
+
 ## 1.2.0 — 2026-12-08
 
 - Added local scope profiles with include/exclude hostname rules.
@@ -12,4 +17,3 @@
 ## 1.1.0
 
 - Added URL redaction, asset and finding references, JSON export, local template, and initial Pro billing scaffolding.
-
