@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.6 — 2026-12-08
+
+- Improve active-tab URL detection in Chromium browsers with promise and callback API support.
+- Check the last-focused window first and retry the current window when needed.
+
 ## 1.2.5 — 2026-12-08
 
 - Added the BountyOps scope-frame mark to the extension popup and toolbar icons.

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "BountyOps — Research Companion",
-  "version": "1.2.5",
-  "description": "Show the BountyOps mark, detect the active site, check scope and capture research evidence.",
+  "version": "1.2.6",
+  "description": "Detect the active site reliably, check scope and capture research evidence.",
   "permissions": [
     "activeTab",
     "clipboardWrite",

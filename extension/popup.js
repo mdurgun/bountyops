@@ -136,18 +136,27 @@ async function copyText(text,key){
  try{await navigator.clipboard.writeText(text);el.status.textContent=t(key)}
  catch{el.status.textContent=t('copyFailed')}
 }
-function queryActiveTab(){
+function queryTabs(query){
  return new Promise(resolve=>{
   let settled=false;
-  const finish=tab=>{if(settled)return;settled=true;clearTimeout(timer);resolve(tab||null)};
-  const timer=setTimeout(()=>finish(null),2500);
+  const finish=tabs=>{if(settled)return;settled=true;clearTimeout(timer);resolve(Array.isArray(tabs)?tabs:null)};
+  const timer=setTimeout(()=>finish(null),2000);
+  const callback=tabs=>{const error=chrome.runtime?.lastError;finish(error?null:tabs)};
   try{
-   chrome.tabs.query({active:true,currentWindow:true},tabs=>{
-    const error=chrome.runtime?.lastError;
-    finish(error?null:tabs?.[0]||null);
-   });
-  }catch{finish(null)}
+   const result=chrome.tabs.query(query);
+   if(result&&typeof result.then==='function')result.then(finish,()=>finish(null));
+   else chrome.tabs.query(query,callback);
+  }catch{
+   try{chrome.tabs.query(query,callback)}catch{finish(null)}
+  }
  });
+}
+async function queryActiveTab(){
+ for(const query of [{active:true,lastFocusedWindow:true},{active:true,currentWindow:true}]){
+  const tabs=await queryTabs(query),tab=tabs?.[0];
+  if(tab?.id&&tab.url)return tab;
+ }
+ return null;
 }
 async function readActiveTab(){
  const tab=await queryActiveTab();
