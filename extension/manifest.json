@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "BountyOps Context Capture",
+  "version": "0.1.0",
+  "description": "Copy a redacted page reference into a BountyOps research note.",
+  "permissions": ["activeTab", "clipboardWrite"],
+  "action": {
+    "default_title": "Capture page context for BountyOps",
+    "default_popup": "popup.html"
+  }
+}
